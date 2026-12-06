@@ -5,6 +5,7 @@
 	"scripts": {
 		"net": "bun scripts/net.ts",
 		"build": "bun run build:lobby && bun run build:game",
+		"check": "bun run build && biome ci . && eslint places/",
 		"build:lobby": "bun scripts/generate-build-hash.ts && bun scripts/net.ts lobby && bun scripts/clean.ts places/lobby/out && rbxtsc -p places/lobby/tsconfig.build.json",
 		"build:game": "bun scripts/generate-build-hash.ts && bun scripts/net.ts game && bun scripts/clean.ts places/game/out && rbxtsc -p places/game/tsconfig.build.json",
 		"check:lobby": "bun scripts/generate-build-hash.ts && bun scripts/net.ts lobby && rbxtsc -p places/lobby/tsconfig.build.json",
